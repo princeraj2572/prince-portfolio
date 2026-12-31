@@ -1,0 +1,11 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel
+.DS_Store
+.playwright-mcp
+
+# The resume PDF has a personal phone number in it
+/*.pdf
