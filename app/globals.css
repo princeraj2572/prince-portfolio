@@ -9,8 +9,6 @@
   --amber: #f6b26b;
   --coral: #d9666f;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,6 +39,12 @@ svg { display: block; }
 .art-rank { background: linear-gradient(160deg, #efe7f1, #d8cfe6); }
 .art-fest { background: linear-gradient(160deg, #6b3a63, #e39a86); }
 .art-search { background: linear-gradient(160deg, var(--amber), var(--coral)); }
+.art-board { background: linear-gradient(160deg, #2c5a4d, #8cc0a3); }
+.art-diagram { background: linear-gradient(160deg, #2d2b63, #7672cc); }
+.art-haggle { background: linear-gradient(160deg, #f8e4d6, #eeb592); }
+.art-portal { background: linear-gradient(160deg, #24465a, #74a7b8); }
+.art-papers-cs { background: linear-gradient(160deg, #dfe7f6, #aebfe3); }
+.art-papers-ee { background: linear-gradient(160deg, #f7e2ab, #e6b04f); }
 .redact { display: grid; font: 400 3cqw/1.95 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: 0; white-space: pre; }
 .redact > div { display: grid; grid-template-columns: 8ch 19ch 17ch; gap: 2ch; }
 .redact span:first-child, .redact > div:first-child { opacity: 0.6; }
@@ -51,23 +55,15 @@ svg { display: block; }
 .redact [data-hit="true"] b { padding: 0.1em 0.3em; margin-left: -0.3em; border-radius: 0.3em; background: #ffb454; color: #2a1c3a; }
 
 /* Landing */
-.home { position: relative; min-height: 100svh; width: min(1072px, 100% - 40px); margin-inline: auto; }
-.home main { padding-top: 138px; }
-.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-/* Taller than the screen, so it can drift. The first screenful matches .art-search. */
-.backdrop::before { content: ""; position: absolute; inset: 0 0 -60%; background: linear-gradient(160deg, var(--amber), var(--coral) 62%); }
-.backdrop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.net { stroke: rgb(255 255 255 / 0.4); fill: rgb(255 255 255 / 0.7); -webkit-mask-image: linear-gradient(90deg, transparent 56%, #000 85%); mask-image: linear-gradient(90deg, transparent 56%, #000 85%); }
-.net circle { stroke: none; }
-.hop { fill: #fff; opacity: 0; }
-.ping { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.icon-dot { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%; background: #fff; transition: border-color 0.2s; }
-.icon-dot svg { width: 18px; }
+.home { width: min(1072px, 100% - 40px); margin-inline: auto; padding: 138px 0 72px; }
+.landing { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 36px 36px; }
+.backdrop { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#fdf7fa, #fbeaf2); }
+.backdrop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .home h1 { display: flex; align-items: center; gap: 16px; margin-top: 34px; font: 700 clamp(34px, 6.6vw, 70px) / 1.05 var(--serif), serif; letter-spacing: -0.035em; }
 .home h1 .avatar { width: 2.3em; height: 2.3em; border: 3px solid #fff; border-radius: 0.65em; font-size: 0.46em; rotate: -4deg; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
-.home-tag { max-width: 15em; margin-top: 6px; color: #43203a; font: 700 clamp(32px, 5.2vw, 55px) / 1.1 var(--serif), serif; letter-spacing: -0.03em; text-wrap: balance; }
+.home-tag { max-width: 15em; margin-top: 6px; color: #8d3a72; font: 700 clamp(32px, 5.2vw, 55px) / 1.1 var(--serif), serif; letter-spacing: -0.03em; text-wrap: balance; }
 .home-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 44px; }
-.home-cta p { max-width: 430px; padding: 12px 18px; border-radius: 18px; background: rgb(255 255 255 / 0.55); font-size: 18px; font-weight: 500; }
+.home-cta p { max-width: 430px; padding: 12px 18px; border-radius: 18px; background: rgb(255 255 255 / 0.88); font-size: 18px; font-weight: 500; }
 .home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
 .home-card { display: flex; flex-direction: column; align-items: flex-start; padding: 26px 28px 28px; border-radius: 24px; background: #fff; box-shadow: var(--lift); }
 .home-card h2 { margin-top: 14px; font-size: 25px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
@@ -77,7 +73,6 @@ svg { display: block; }
 .shot.art-agent { display: grid; place-content: center; color: #fff; }
 .shot-pair { display: grid; grid-template-columns: 1fr 1fr; }
 .shot-pair svg { width: 100%; height: 100%; }
-.home-foot { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 72px 0 56px; font-size: 14px; font-weight: 500; }
 
 /* Nav */
 .island { position: fixed; top: 15px; inset-inline: 0; z-index: 10; display: flex; width: fit-content; margin-inline: auto; align-items: center; padding: 6px; border-radius: 999px; background: #000; color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4); }
@@ -92,14 +87,11 @@ svg { display: block; }
 .island-more a.island-cta { padding: 8px 14px; }
 .island-cta svg { width: 16px; }
 
-/* Work: hero */
-.hero { padding-top: 150px; }
-.hero h1 { max-width: 13.2em; margin-top: 28px; font: 700 clamp(40px, 6.4vw, 70px) / 1.13 var(--serif), serif; letter-spacing: -0.035em; text-wrap: balance; }
-.hero h1 .avatar { width: 2.3em; height: 2.3em; margin-right: 0.3em; border: 3px solid #fff; border-radius: 50%; font-size: 0.42em; vertical-align: -0.38em; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
 .lede { max-width: 25em; margin: 18px 0 30px; color: var(--muted); font-size: clamp(20px, 2.4vw, 25px); font-weight: 600; line-height: 1.36; letter-spacing: -0.015em; }
 
 /* Work: tiles */
-.tiles { display: grid; grid-template-columns: 264fr 600fr 264fr; gap: 16px; margin-top: 64px; }
+.tiles { display: grid; grid-template-columns: 264fr 600fr 264fr; gap: 16px; }
+.tiles-live { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }
 .tiles-side { display: flex; flex-direction: column; gap: 24px; }
 .tile-art { overflow: hidden; border-radius: 20px; box-shadow: var(--lift); }
 .tile-art svg { width: 100%; aspect-ratio: 264 / 165; }
@@ -111,7 +103,7 @@ svg { display: block; }
 .tile-main .tile-art { flex: 1; display: grid; place-items: center; min-height: 300px; padding-block: 28px; container-type: inline-size; color: #fff; }
 
 /* Section heads */
-#agent, #about { scroll-margin-top: -100px; }
+#work, #live, #agent, #about { scroll-margin-top: -100px; }
 .head { display: grid; justify-items: center; padding: 168px 0 32px; text-align: center; }
 .head h2, .contact h2 { margin-top: 16px; font: 700 clamp(38px, 5.4vw, 55px) / 1.12 var(--serif), serif; letter-spacing: -0.03em; text-wrap: balance; }
 .head > p:not(.pill) { max-width: 30em; margin-top: 10px; color: var(--muted); font-size: 18px; text-wrap: balance; }
@@ -201,7 +193,7 @@ svg { display: block; }
 .card-skills dd { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; margin: 168px 0 80px; padding: 56px; border-radius: 36px; background: #fff; box-shadow: var(--lift); }
+.contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; margin-block: 168px 80px; padding: 56px; border-radius: 36px; background: #fff; box-shadow: var(--lift); }
 .contact h2 { font-size: clamp(42px, 6vw, 68px); }
 .mail { display: inline-block; margin-top: 22px; color: var(--blue); font-size: 16px; overflow-wrap: anywhere; }
 .compose { justify-self: end; width: min(420px, 100%); overflow: hidden; border: 1px solid #ececf0; border-radius: 20px; background: #fff; box-shadow: 0 24px 44px -24px rgb(0 0 0 / 0.35); font-size: 14px; rotate: 2deg; }
@@ -225,7 +217,6 @@ svg { display: block; }
 .foot-big { width: 100%; margin-top: 56px; fill: #eaeaef; font-size: 168px; font-weight: 700; }
 
 @media (hover: hover) {
-  .icon-dot:hover { border-color: var(--ink); }
   .island-more a:not(.island-cta):hover { background: rgb(255 255 255 / 0.14); }
   .foot-top li a:hover, .mail:hover, a.tile:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
 }
@@ -236,7 +227,7 @@ svg { display: block; }
 }
 
 @media (max-width: 1000px) {
-  .tiles { grid-template-columns: 1fr 1fr; }
+  .tiles, .tiles-live { grid-template-columns: 1fr 1fr; }
   .tile-main { grid-column: 1 / -1; grid-row: 1; }
   .bento { grid-template-columns: 1fr 1fr; }
   .card-jobs { grid-row: auto; grid-column: 1 / -1; }
@@ -255,37 +246,27 @@ svg { display: block; }
   .island-home { padding-right: 2px; }
   .island-more a.island-cta { display: none; }
   .island-more a { padding-inline: 14px; }
-  .home-cards, .tiles, .bento, .contact { grid-template-columns: 1fr; }
-  .home main { padding-top: 104px; }
-  .backdrop svg { display: none; }
+  .home-cards, .tiles, .tiles-live, .bento, .contact { grid-template-columns: 1fr; }
+  .home { padding: 104px 0 40px; }
   .home-card { padding: 22px 20px 20px; }
   .shot { margin-top: 4px; }
-  .hero { padding-top: 116px; }
-  .tiles { margin-top: 48px; }
   .head { padding-top: 112px; }
-  #agent, #about { scroll-margin-top: -60px; }
+  #work, #live, #agent, #about { scroll-margin-top: -60px; }
   .chat { font-size: 15px; }
   .card-skills dl { grid-template-columns: 1fr; gap: 20px; }
-  .contact { margin: 112px 0 56px; padding: 32px 22px; border-radius: 28px; }
+  .contact { margin-block: 112px 56px; padding: 32px 22px; border-radius: 28px; }
   .compose { justify-self: center; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .backdrop::before { animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: translateY(-25%); } }
-
-  /* 10.5s = six 1.5s hops and a 1.5s rest. A hop takes 10% of that, then waits for the next one. */
-  .hop { animation: hop 10.5s calc(var(--i) * 1.5s) infinite; }
-  .ping { animation: ping 10.5s calc(var(--i) * 1.5s + 1s) infinite; }
-  @keyframes hop {
-    0% { opacity: 1; transform: none; animation-timing-function: var(--ease-in-out); }
-    10%, 14.28% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
-    14.29%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  /* Sideways and up-down run a quarter turn apart, so each wave travels in a slow loop, just behind the last one. */
+  .backdrop svg {
+    animation: 7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    animation-name: sway, swell;
+    animation-delay: calc(var(--i) * -1.4s), calc(var(--i) * -1.4s - 3.5s);
   }
-  @keyframes ping {
-    0% { opacity: 0.9; transform: scale(0.3); animation-timing-function: var(--ease-out); }
-    12%, 100% { opacity: 0; transform: scale(1); }
-  }
+  @keyframes sway { from { translate: -2.5%; } to { translate: 2.5%; } }
+  @keyframes swell { from { transform: translateY(1.4%); } to { transform: translateY(-1.4%); } }
 
   html { scroll-behavior: smooth; }
   .enter { animation: enter 0.7s var(--ease) backwards; }

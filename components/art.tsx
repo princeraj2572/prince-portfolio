@@ -40,49 +40,26 @@ export function Window({ title, children }: { title: string; children: React.Rea
   );
 }
 
-const hosts = [
-  [860, 120], [1010, 210], [1180, 110], [1330, 230], [1120, 330], [940, 380], [1270, 400], [1400, 90],
-  [1420, 480], [1060, 500], [780, 270], [1210, 560], [700, 420], [1340, 680], [960, 640], [1120, 740],
-] as const;
-const links = [
-  [0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6], [3, 6], [2, 7], [3, 7], [6, 8], [5, 9], [4, 9],
-  [0, 10], [10, 5], [10, 12], [6, 11], [9, 11], [11, 13], [8, 13], [9, 14], [14, 15], [11, 15],
-] as const;
+// Sheets of paper behind the landing area, back to front.
+const waves = ["#f6d9e6", "#e8b0cd", "#cb80ad", "#9f5689", "#6b3a63", "#3f2247"].map((color, i) => {
+  const y = (x: number) => 690 + i * 74 - ((x - 560) / 880) ** 2 * (560 - i * 22) + 18 * Math.sin(x / 150 + i * 1.1);
+  const between = (x: number) => `${x} ${((y(x - 24) + y(x + 24)) / 2).toFixed(1)}`;
+  // Curves that meet halfway between points, so the edge has no corners.
+  // They run past the page on every side, so moving a wave never shows where it ends.
+  const edge = Array.from({ length: 33 }, (_, step) => step * 48 - 48).map((x) => `Q${x} ${y(x).toFixed(1)} ${between(x + 24)}`);
+  return { color, d: `M-72 1200L${between(-72)}${edge.join("")}V1200Z` };
+});
 
-// A closed loop of links that one probe travels, host to host. Timing is in globals.css, for six hops.
-const route = [2, 7, 3, 6, 4, 1];
-
-export function NetworkBackdrop() {
-  return (
-    <>
-      <svg className="net" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
-        {links.map(([a, b]) => (
-          <line key={`${a}-${b}`} x1={hosts[a][0]} y1={hosts[a][1]} x2={hosts[b][0]} y2={hosts[b][1]} />
-        ))}
-        {hosts.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i % 5 === 4 ? 7 : 4} />
-        ))}
-      </svg>
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
-        {route.map((host, i) => {
-          const [x, y] = hosts[host];
-          const [toX, toY] = hosts[route[(i + 1) % route.length]];
-          return (
-            <g key={host}>
-              <circle className="ping" cx={toX} cy={toY} r="26" style={{ "--i": i } as React.CSSProperties} />
-              <circle
-                className="hop"
-                cx={x}
-                cy={y}
-                r="6"
-                style={{ "--i": i, "--dx": `${toX - x}px`, "--dy": `${toY - y}px` } as React.CSSProperties}
-              />
-            </g>
-          );
-        })}
-      </svg>
-    </>
-  );
+export function WavesBackdrop() {
+  return waves.map(({ color, d }, i) => (
+    // One svg per wave, so each moves without being redrawn. Stretched, not cropped, to stay below the name on phones.
+    <svg key={color} viewBox="0 0 1440 1133" preserveAspectRatio="none" style={{ "--i": i } as React.CSSProperties}>
+      <filter id={`wave-shadow-${i}`} x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="-3" dy="-4" stdDeviation="9" floodColor="#3a1636" floodOpacity=".3" />
+      </filter>
+      <path d={d} fill={color} filter={`url(#wave-shadow-${i})`} />
+    </svg>
+  ));
 }
 
 export function GlassesArt() {
@@ -181,6 +158,92 @@ export function AnswerArt() {
           {cite(x + 13, 132, i + 1)}
           <rect x={x + 24} y="125" width="26" height="5" rx="2.5" fill="#d3d6e0" />
           <rect x={x + 24} y="135" width="18" height="5" rx="2.5" fill="#e1e3ec" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A podium. */
+export function BoardArt() {
+  return (
+    <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice">
+      {[[56, 92, 2], [108, 62, 1], [160, 108, 3]].map(([x, y, place]) => (
+        <g key={place}>
+          <circle cx={x + 24} cy={y - 18} r="12" fill={place === 1 ? "#ffb454" : "#fff"} />
+          <rect x={x} y={y} width="48" height="120" rx="10" fill="#fff" fillOpacity={place === 1 ? 1 : 0.82} />
+          <text x={x + 24} y={y + 32} textAnchor="middle" fontSize="22" fontWeight="700" fill="#2c5a4d">{place}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+const parts = [[30, 66, "#4f8cff"], [106, 66, "#ffb454"], [182, 28, "#7fb7a3"], [182, 104, "#d9666f"]] as const;
+
+export function DiagramArt() {
+  return (
+    <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice">
+      <path d="M82 83h24M158 83h12M182 45h-12v76h12" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="2" strokeDasharray="5 4" />
+      {parts.map(([x, y, fill]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+          <rect width="52" height="34" rx="9" fill="#fff" />
+          <circle cx="14" cy="17" r="6" fill={fill} />
+          <rect x="25" y="11" width="19" height="4.5" rx="2.25" fill="#d5d5e6" />
+          <rect x="25" y="19" width="13" height="4.5" rx="2.25" fill="#e6e6f0" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A price talked down over three messages. */
+export function HaggleArt() {
+  return (
+    <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice" fontSize="16" fontWeight="700" textAnchor="middle">
+      <rect x="48" y="22" width="84" height="34" rx="17" fill="#fff" />
+      <text x="90" y="44.5" fill="#5a2f5c">$399</text>
+      <rect x="132" y="65" width="84" height="34" rx="17" fill="#1f2430" />
+      <text x="174" y="87.5" fill="#fff">$250</text>
+      <rect x="48" y="108" width="84" height="34" rx="17" fill="#fff" />
+      <text x="90" y="130.5" fill="#2f8f63">Deal</text>
+    </svg>
+  );
+}
+
+export function PortalArt() {
+  return (
+    <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice">
+      <rect x="36" y="26" width="192" height="160" rx="12" fill="#fff" />
+      <path d="M48 26h32v160H36V38a12 12 0 0 1 12-12z" fill="#e8eff3" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle key={i} cx="58" cy={44 + i * 21} r="6" fill={i === 1 ? "#24465a" : "#b9cdd6"} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={92 + i * 43} y="40" width="36" height="28" rx="7" fill={["#24465a", "#f2c35b", "#7fb7a3"][i]} />
+      ))}
+      {[82, 104, 126, 148].map((y, i) => (
+        <g key={y}>
+          <rect x="92" y={y} width={[70, 58, 76, 62][i]} height="7" rx="3.5" fill="#dbe4e8" />
+          <rect x="192" y={y - 2} width="22" height="11" rx="5.5" fill={i % 2 ? "#f6dfa6" : "#c5e0d4"} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function PapersArt({ subject }: { subject: string }) {
+  return (
+    <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice">
+      <rect x="92" y="24" width="92" height="124" rx="9" fill="#fff" fillOpacity=".55" transform="rotate(9 138 86)" />
+      <rect x="86" y="22" width="92" height="124" rx="9" fill="#fff" fillOpacity=".75" transform="rotate(-6 132 84)" />
+      <rect x="86" y="22" width="92" height="124" rx="9" fill="#fff" />
+      <text x="98" y="50" fontSize="20" fontWeight="700" fill="#1f2430">{subject}</text>
+      {[64, 84, 104, 124].map((y, i) => (
+        <g key={y}>
+          <rect x="98" y={y} width="10" height="10" rx="3" fill={i < 2 ? "#4f8cff" : "#e1e3ec"} />
+          {i < 2 && <path d={`m100.5 ${y + 5} 2 2 3.5-4`} fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
+          <rect x="114" y={y + 2.5} width={[50, 42, 52, 36][i]} height="5" rx="2.5" fill="#e1e3ec" />
         </g>
       ))}
     </svg>

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { mailto, name } from "@/lib/site";
 import { Avatar } from "./avatar";
@@ -18,15 +17,15 @@ export function Nav() {
 
   return (
     <nav className="island" data-compact={compact} aria-label="Main">
-      <Link href="/" className="island-home" aria-label={`${name}, home`}>
+      <a href="#top" className="island-home" aria-label={`${name}, back to top`}>
         <Avatar />
         <span className="island-name">{name}</span>
-      </Link>
+      </a>
       <div className="island-more">
         <div>
-          <Link href="/work#work">Work</Link>
-          <Link href="/work#about">About</Link>
-          <Link href="/work#contact">Contact</Link>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
           <a href={mailto} className="island-cta">
             <Line icon="mail" />
             Email me
