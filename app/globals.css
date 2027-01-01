@@ -47,12 +47,14 @@ svg { display: block; }
 
 /* Landing */
 .home { width: min(1072px, 100% - 40px); margin-inline: auto; padding: 138px 0 72px; }
-.landing { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 36px 36px; }
-.backdrop { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#fdf7fa, #fbeaf2); }
-.backdrop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.landing { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 36px 36px; background: #f8f5ef; }
+.landing::before, .landing::after { content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: min(33vw, 560px); aspect-ratio: 472 / 826; background: url("./shapes.svg") right top / min(33vw, 560px) auto no-repeat; }
+.landing::before { display: none; right: auto; left: 0; scale: -1 1; }
+/* centred titles get half the shapes on each side */
+.landing:has(.head)::before, .landing:has(.head)::after { display: block; width: min(16.5vw, 280px); aspect-ratio: 236 / 708; }
 .home h1 { display: flex; align-items: center; gap: 16px; margin-top: 34px; font: 700 clamp(34px, 6.6vw, 70px) / 1.05 var(--serif), serif; letter-spacing: -0.035em; }
 .home h1 .avatar { width: 2.3em; height: 2.3em; border: 3px solid #fff; border-radius: 0.65em; font-size: 0.46em; rotate: -4deg; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
-.home-tag { max-width: 15em; margin-top: 6px; color: var(--accent); font: 700 clamp(32px, 5.2vw, 55px) / 1.1 var(--serif), serif; letter-spacing: -0.03em; text-wrap: balance; }
+.home-tag { max-width: 15em; margin-top: 6px; color: #2c5a4d; font: 700 clamp(32px, 5.2vw, 55px) / 1.1 var(--serif), serif; letter-spacing: -0.03em; text-wrap: balance; }
 .home-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 44px; }
 .home-cta p { max-width: 430px; padding: 12px 18px; border-radius: 18px; background: rgb(255 255 255 / 0.88); font-size: 18px; font-weight: 500; }
 .home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
@@ -121,7 +123,7 @@ svg { display: block; }
 
 /* Projects page */
 .projects-all { grid-template-columns: repeat(3, 1fr); padding-block: 48px 96px; }
-.landing .head { padding: 128px 0 40px; }
+.landing .head { grid-template-columns: minmax(0, 64vw); justify-content: center; padding: 128px 0 40px; }
 .featured { padding-bottom: 64px; }
 .featured .project { display: grid; grid-template-columns: 1fr 1fr; }
 .featured .project > :first-child { height: 100%; border: 0; aspect-ratio: 4 / 3; object-position: center; }
@@ -310,10 +312,13 @@ figcaption { padding: 12px 8px 4px; color: var(--muted); font-size: 15px; text-w
   .island-more a.island-cta { display: none; }
   .island-more a { padding-inline: 10px; }
   .home-cards, .tiles, .projects, .bento, .contact, .about-project, .shots, .featured .project { grid-template-columns: 1fr; }
-  .home { padding: 104px 0 40px; }
+  /* two rows of shapes across the top, above the text */
+  .landing::before, .landing::after, .landing:has(.head)::before, .landing:has(.head)::after { display: block; width: 50%; aspect-ratio: 2; background-size: 100% auto; }
+  .home { padding: calc(25vw + 24px) 0 40px; }
   .home-card { padding: 22px 20px 20px; }
   .shot { margin-top: 4px; }
-  .head, .landing .head { padding-top: 96px; }
+  .head { padding-top: 96px; }
+  .landing .head { grid-template-columns: 100%; padding-top: calc(25vw + 24px); }
   .featured, .cover { padding-bottom: 0; margin-bottom: 40px; }
   .cover { padding-bottom: 10px; }
   .featured .project > :first-child { height: auto; }
@@ -330,15 +335,6 @@ figcaption { padding: 12px 8px 4px; color: var(--muted); font-size: 15px; text-w
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Sideways and up-down run a quarter turn apart, so each wave travels in a slow loop, just behind the last one. */
-  .backdrop svg {
-    animation: 7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
-    animation-name: sway, swell;
-    animation-delay: calc(var(--i) * -1.4s), calc(var(--i) * -1.4s - 3.5s);
-  }
-  @keyframes sway { from { translate: -2.5%; } to { translate: 2.5%; } }
-  @keyframes swell { from { transform: translateY(1.4%); } to { transform: translateY(-1.4%); } }
-
   html { scroll-behavior: smooth; }
   .enter { animation: enter 0.7s var(--ease) backwards; }
   .enter:nth-child(2) { animation-delay: 0.06s; }

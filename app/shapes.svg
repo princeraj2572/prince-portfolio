@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="968 0 472 826">
+<g shape-rendering="crispEdges">
+<rect x="1204" y="0" width="118" height="118" fill="#2d2b63"/>
+<rect x="1322" y="0" width="118" height="118" fill="#d9666f"/>
+<rect x="1086" y="118" width="118" height="118" fill="#f2c35b"/>
+<rect x="1322" y="118" width="118" height="118" fill="#8cc0a3"/>
+<rect x="1204" y="236" width="118" height="118" fill="#f2c35b"/>
+<rect x="1086" y="354" width="118" height="118" fill="#8cc0a3"/>
+<rect x="1204" y="354" width="118" height="118" fill="#2d2b63"/>
+<rect x="1322" y="354" width="118" height="118" fill="#d9666f"/>
+<rect x="1322" y="472" width="118" height="118" fill="#f2c35b"/>
+<rect x="1322" y="590" width="118" height="118" fill="#6b3a63"/>
+<rect x="1322" y="708" width="118" height="118" fill="#2d2b63"/>
+</g>
+<path d="M1204 0v118h-118a118 118 0 0 1 118-118z" fill="#2c5a4d"/>
+<circle cx="1263" cy="59" r="59" fill="#ffb454"/>
+<path d="M968 177a59 59 0 0 1 118 0z" fill="#8cc0a3"/>
+<path d="M1204 118h118a118 118 0 0 1-118 118z" fill="#6b3a63"/>
+<circle cx="1381" cy="177" r="59" fill="#2c5a4d"/>
+<circle cx="1145" cy="295" r="59" fill="#2d2b63"/>
+<path d="M1204 354h118V236z" fill="#d9666f"/>
+<path d="M1440 236v118h-118a118 118 0 0 1 118-118z" fill="#ffb454"/>
+<path d="M968 354h118a118 118 0 0 1-118 118z" fill="#2c5a4d"/>
+<path d="M1086 413a59 59 0 0 1 118 0z" fill="#6b3a63"/>
+<circle cx="1381" cy="413" r="59" fill="#8cc0a3"/>
+<circle cx="1263" cy="531" r="59" fill="#ffb454"/>
+<path d="M1322 472h118a118 118 0 0 1-118 118z" fill="#2c5a4d"/>
+<circle cx="1381" cy="767" r="59" fill="#f2c35b"/>
+</svg>

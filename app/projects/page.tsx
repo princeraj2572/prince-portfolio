@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { WavesBackdrop } from "@/components/art";
 import { ProjectCard } from "@/components/project";
 import { projects } from "@/lib/projects";
 
@@ -14,7 +13,6 @@ export default function ProjectsPage() {
   return (
     <main>
       <section className="landing">
-        <div className="backdrop" aria-hidden="true"><WavesBackdrop /></div>
         <div className="wrap head">
           <p className="pill">{projects.length} projects</p>
           <h1>All my <em>projects.</em></h1>

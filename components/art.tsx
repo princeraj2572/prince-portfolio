@@ -40,28 +40,6 @@ export function Window({ title, children }: { title: string; children: React.Rea
   );
 }
 
-// Sheets of paper behind the landing area, back to front.
-const waves = ["#f6d9e6", "#e8b0cd", "#cb80ad", "#9f5689", "#6b3a63", "#3f2247"].map((color, i) => {
-  const y = (x: number) => 690 + i * 74 - ((x - 560) / 880) ** 2 * (560 - i * 22) + 18 * Math.sin(x / 150 + i * 1.1);
-  const between = (x: number) => `${x} ${((y(x - 24) + y(x + 24)) / 2).toFixed(1)}`;
-  // Curves that meet halfway between points, so the edge has no corners.
-  // They run past the page on every side, so moving a wave never shows where it ends.
-  const edge = Array.from({ length: 33 }, (_, step) => step * 48 - 48).map((x) => `Q${x} ${y(x).toFixed(1)} ${between(x + 24)}`);
-  return { color, d: `M-72 1200L${between(-72)}${edge.join("")}V1200Z` };
-});
-
-export function WavesBackdrop() {
-  return waves.map(({ color, d }, i) => (
-    // One svg per wave, so each moves without being redrawn. Stretched, not cropped, to stay below the name on phones.
-    <svg key={color} viewBox="0 0 1440 1133" preserveAspectRatio="none" style={{ "--i": i } as React.CSSProperties}>
-      <filter id={`wave-shadow-${i}`} x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="-3" dy="-4" stdDeviation="9" floodColor="#3a1636" floodOpacity=".3" />
-      </filter>
-      <path d={d} fill={color} filter={`url(#wave-shadow-${i})`} />
-    </svg>
-  ));
-}
-
 export function RankArt() {
   return (
     <svg viewBox="0 0 264 165" preserveAspectRatio="xMidYMid slice">

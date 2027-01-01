@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WavesBackdrop } from "@/components/art";
 import { Brand, Line } from "@/components/icons";
 import { Cover, Story } from "@/components/project";
 import { bySlug, projects } from "@/lib/projects";
@@ -27,7 +26,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <main>
       <section className="landing">
-        <div className="backdrop" aria-hidden="true"><WavesBackdrop /></div>
         <div className="wrap head">
           <p className="pill">{site && <i className="dot" />}{site ? "Online now" : when}</p>
           <h1>{title}</h1>

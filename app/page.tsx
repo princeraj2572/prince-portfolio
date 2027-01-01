@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Agent } from "@/components/agent";
-import { RedactArt, Skyline, WavesBackdrop } from "@/components/art";
+import { RedactArt, Skyline } from "@/components/art";
 import { Avatar } from "@/components/avatar";
 import { Brand, Line } from "@/components/icons";
 import { Cover, ProjectCard } from "@/components/project";
@@ -10,6 +10,7 @@ import { email, github, linkedin, mailto, name, tagline } from "@/lib/site";
 import campuscoders from "./shots/campuscoders.webp";
 import hagglebot from "./shots/hagglebot.webp";
 import sky from "./sky.jpg";
+import viosys from "./viosys.webp";
 
 const live = projects.filter((project) => project.site);
 const hackathonProjects = projects.filter(({ slug }) => ["chaos-monkey", "qnx-black-box"].includes(slug));
@@ -18,6 +19,7 @@ const jobs = [
   {
     role: "Software Development Intern",
     at: "Viosys Consultancy, Ranchi",
+    logo: viosys,
     when: "Jun 2026 – Jul 2026",
     did: "Built the React frontend for the Faculty and Library modules of a university ERP, and connected it to REST APIs.",
   },
@@ -83,10 +85,6 @@ export default function Home() {
   return (
     <main>
       <section className="landing">
-        <div className="backdrop" aria-hidden="true">
-          <WavesBackdrop />
-        </div>
-
         <div className="home">
           <p className="pill enter"><i className="dot" />Open to work, graduating 2027</p>
           <h1 className="enter">
@@ -186,7 +184,9 @@ export default function Home() {
             <ol>
               {jobs.map((job) => (
                 <li key={job.at}>
-                  <span className="badge" aria-hidden="true">{job.at[0].toUpperCase()}</span>
+                  <span className="badge" aria-hidden="true">
+                    {job.logo ? <Image src={job.logo} alt="" width={28} /> : job.at[0].toUpperCase()}
+                  </span>
                   <div>
                     <h4>{job.role}</h4>
                     <p>{job.at}<br />{job.when}</p>
