@@ -20,6 +20,7 @@ export function Brand({ icon }: { icon: keyof typeof brands }) {
 const lines = {
   mail: "M3.5 6.5h17v11h-17zM4 7l8 6 8-6",
   chevron: "m9 6 6 6-6 6",
+  open: "M7 17 17 7M9 7h8v8",
   send: "M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14 3.5 10z",
 };
 
